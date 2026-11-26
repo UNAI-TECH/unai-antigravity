@@ -1,0 +1,648 @@
+/* ==========================================================================
+   UNAI TECH PRODUCTS HERO — ARCHITECTURAL STRIPES & 3D CAROUSEL
+   Scoped exclusively to the Products page and its dedicated components.
+   ========================================================================== */
+
+.unai-products-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #080c4c;
+  color: #ebeff5;
+  padding-top: clamp(6.75rem, 10vw, 8.75rem);
+  padding-bottom: 0;
+  isolation: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   1. VERTICAL STRIPE BACKGROUND (Matched to reference: deep indigo top,
+      top-left cobalt accent, crisp vertical fins, luminous cyan-blue bottom)
+   -------------------------------------------------------------------------- */
+.unai-stripe-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.unai-stripe-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #030638 0%,
+    #050a52 34%,
+    #0a167a 66%,
+    #1432b8 88%,
+    #2252e0 100%
+  );
+}
+
+.unai-stripe-grid {
+  position: absolute;
+  inset: -2px -6px;
+  display: grid;
+  height: calc(100% + 4px);
+  width: calc(100% + 12px);
+  filter: blur(0.8px);
+}
+
+/* Vertical architectural fin columns with crisp left highlight & smooth shadow falloff */
+.unai-stripe-col {
+  position: relative;
+  height: 100%;
+  border-left: 1px solid rgba(116, 174, 255, 0.16);
+  background: linear-gradient(
+    90deg,
+    rgba(64, 118, 255, 0.24) 0%,
+    rgba(24, 52, 180, 0.14) 32%,
+    rgba(7, 13, 84, 0.26) 74%,
+    rgba(3, 6, 48, 0.48) 100%
+  );
+}
+
+/* Progressive vertical brightness: deep indigo upper, luminous electric-cyan lower */
+.unai-stripe-col::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 6, 52, 0.56) 0%,
+    rgba(5, 10, 74, 0.36) 38%,
+    rgba(20, 52, 186, 0.22) 68%,
+    rgba(72, 160, 255, 0.46) 100%
+  );
+}
+
+/* Luminous cyan-blue bottom illumination & subtle top-left cobalt accent */
+.unai-stripe-illumination {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 34% 28% at 4% 8%,
+      rgba(48, 102, 255, 0.38) 0%,
+      rgba(22, 54, 184, 0.14) 55%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 38% 34% at 30% 96%,
+      rgba(86, 178, 255, 0.52) 0%,
+      rgba(36, 98, 240, 0.24) 52%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 38% 36% at 68% 96%,
+      rgba(104, 198, 255, 0.58) 0%,
+      rgba(42, 112, 248, 0.26) 52%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 56% 32% at 50% 88%,
+      rgba(130, 206, 255, 0.3) 0%,
+      rgba(52, 108, 244, 0.16) 55%,
+      transparent 84%
+    );
+  mix-blend-mode: screen;
+}
+
+/* Clean deep-indigo top center behind the heading */
+.unai-stripe-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 74% 44% at 50% 20%,
+    rgba(3, 6, 54, 0.48) 0%,
+    rgba(5, 10, 72, 0.16) 62%,
+    transparent 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO HEADER COPY
+   -------------------------------------------------------------------------- */
+.unai-hero-header {
+  position: relative;
+  z-index: 10;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  text-align: center;
+  isolation: isolate;
+}
+
+/* Soft oval blur localized strictly behind the top headline text */
+.unai-hero-header::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: radial-gradient(
+    ellipse 68% 60% at 50% 50%,
+    rgba(4, 8, 62, 0.36) 0%,
+    rgba(5, 10, 72, 0.14) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 58% at 50% 50%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.5) 62%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 58% at 50% 50%,
+    rgba(0, 0, 0, 1) 28%,
+    rgba(0, 0, 0, 0.5) 62%,
+    transparent 100%
+  );
+}
+
+.unai-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 1rem;
+  border-radius: 9999px;
+  background: rgba(34, 58, 184, 0.36);
+  border: 1px solid rgba(121, 170, 255, 0.3);
+  color: #c2d8ff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.125rem;
+}
+
+.unai-hero-title {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ebeff5;
+  margin: 0 auto 0.875rem;
+}
+
+.unai-hero-subtitle {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(0.9375rem, 1.35vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(235, 239, 245, 0.78);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. CAROUSEL WRAPPER, STAGE & ARROWS
+   z-index: 30 ensures cards overlay IN FRONT of .unai-hero-transition (z-index: 20)
+   -------------------------------------------------------------------------- */
+.unai-carousel-section {
+  position: relative;
+  z-index: 30;
+  margin-top: clamp(1.75rem, 3.2vw, 2.75rem);
+  padding-bottom: clamp(2.85rem, 5.2vw, 4.15rem);
+}
+
+.unai-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unai-carousel-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 50vw, 515px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.unai-carousel-slot {
+  position: absolute;
+  width: clamp(238px, 62vw, 290px);
+  height: clamp(404px, 98vw, 462px);
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+@media (min-width: 768px) {
+  .unai-carousel-wrapper {
+    padding: 0 24px;
+  }
+
+  .unai-carousel-stage {
+    height: clamp(468px, 42vw, 515px);
+  }
+
+  .unai-carousel-slot {
+    width: clamp(292px, 28vw, 336px);
+    height: clamp(448px, 39vw, 492px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .unai-carousel-stage {
+    height: clamp(486px, 36vw, 526px);
+  }
+
+  .unai-carousel-slot {
+    width: clamp(316px, 24vw, 352px);
+    height: clamp(468px, 34vw, 506px);
+  }
+}
+
+/* Circular Navigation Arrows */
+.unai-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 18, 104, 0.72);
+  border: 1px solid rgba(121, 170, 255, 0.45);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(8, 12, 76, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.unai-carousel-arrow:hover {
+  background: rgba(31, 63, 209, 0.9);
+  border-color: rgba(121, 170, 255, 0.85);
+  box-shadow: 0 0 20px rgba(52, 88, 237, 0.55);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.unai-carousel-arrow:focus-visible {
+  outline: 2px solid #79aaff;
+  outline-offset: 2px;
+}
+
+.unai-carousel-arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.unai-carousel-arrow-prev {
+  left: 6px;
+}
+
+.unai-carousel-arrow-next {
+  right: 6px;
+}
+
+@media (min-width: 768px) {
+  .unai-carousel-arrow {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .unai-carousel-arrow-prev {
+    left: 20px;
+  }
+
+  .unai-carousel-arrow-next {
+    right: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .unai-carousel-arrow-prev {
+    left: 36px;
+  }
+
+  .unai-carousel-arrow-next {
+    right: 36px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. PRODUCT CARD (Lengthy portrait card overlaying the background & platform)
+   -------------------------------------------------------------------------- */
+.unai-product-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  padding: 1.5rem 1.375rem 1.625rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background: linear-gradient(160deg, #ffffff 0%, #f4f7ff 56%, #e4eeff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 36px rgba(130, 206, 255, 0.22),
+    0 10px 26px -8px rgba(52, 88, 237, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  user-select: none;
+  transition:
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+@media (min-width: 768px) {
+  .unai-product-card {
+    border-radius: 30px;
+    padding: 1.75rem 1.75rem 2rem;
+  }
+}
+
+.unai-product-card.is-inactive {
+  cursor: pointer;
+  background: linear-gradient(180deg, #f5f8ff 0%, #e6eeff 100%);
+  border-color: rgba(121, 170, 255, 0.45);
+}
+
+.unai-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.unai-card-number {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #3458ed;
+  background: rgba(52, 88, 237, 0.08);
+  border: 1px solid rgba(52, 88, 237, 0.16);
+  border-radius: 9999px;
+  padding: 0.22rem 0.65rem;
+}
+
+.unai-card-logo-wrap {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.25rem 0;
+  padding: 0 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .unai-card-logo-wrap {
+    height: 62px;
+  }
+}
+
+.unai-card-logo {
+  max-width: 76%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.unai-card-logo-fallback {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #090b48;
+}
+
+.unai-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  margin-bottom: 0.65rem;
+}
+
+.unai-card-title {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: clamp(1.02rem, 1.45vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #090b48;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.unai-card-subtitle {
+  font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+  font-weight: 600;
+  color: #3458ed;
+}
+
+.unai-card-tagline {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(0.74rem, 0.92vw, 0.82rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #1728a0;
+  margin: 0.1rem 0 0;
+  max-width: 100%;
+}
+
+.unai-card-desc {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(0.71rem, 0.86vw, 0.79rem);
+  line-height: 1.44;
+  color: #465480;
+  margin: 0;
+  max-width: 100%;
+}
+
+.unai-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  width: 100%;
+}
+
+.unai-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 9px;
+  background: rgba(52, 88, 237, 0.08);
+  border: 1px solid rgba(52, 88, 237, 0.16);
+  color: #1728a0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.unai-card-badge-icon {
+  width: 0.78rem;
+  height: 0.78rem;
+  color: #3458ed;
+  flex-shrink: 0;
+}
+
+.unai-card-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.unai-card-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.25rem;
+  min-height: 46px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #1728a0 0%, #3458ed 100%);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px -4px rgba(23, 40, 160, 0.4);
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.unai-card-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -4px rgba(52, 88, 237, 0.55);
+  filter: brightness(1.06);
+}
+
+.unai-card-cta:focus-visible {
+  outline: 2px solid #3458ed;
+  outline-offset: 2px;
+}
+
+.unai-card-cta.is-disabled {
+  background: #e5ebf7;
+  color: #54628f;
+  box-shadow: none;
+  border: 1px solid rgba(9, 11, 72, 0.1);
+  cursor: default;
+}
+
+.unai-card-cta-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.unai-card-cta:hover:not(:disabled) .unai-card-cta-icon {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* --------------------------------------------------------------------------
+   5. SHAPED BOTTOM TRANSITION PLATFORM (Sits behind active card's bottom)
+   -------------------------------------------------------------------------- */
+.unai-hero-transition {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(46px, 5.2vw, 68px);
+  z-index: 20;
+  background-color: #f4f7fb;
+  pointer-events: none;
+  clip-path: polygon(
+    0% 100%,
+    0% 88%,
+    10% 88%,
+    24% 14%,
+    28% 0%,
+    72% 0%,
+    76% 14%,
+    90% 88%,
+    100% 88%,
+    100% 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .unai-hero-transition {
+    clip-path: polygon(
+      0% 100%,
+      0% 88%,
+      18% 88%,
+      32% 14%,
+      35% 0%,
+      65% 0%,
+      68% 14%,
+      82% 88%,
+      100% 88%,
+      100% 100%
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .unai-hero-transition {
+    clip-path: polygon(
+      0% 100%,
+      0% 88%,
+      24% 88%,
+      37% 14%,
+      40% 0%,
+      60% 0%,
+      63% 14%,
+      76% 88%,
+      100% 88%,
+      100% 100%
+    );
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .unai-carousel-slot,
+  .unai-carousel-arrow,
+  .unai-card-cta,
+  .unai-card-cta-icon {
+    transition-duration: 0.01ms !important;
+  }
+}
